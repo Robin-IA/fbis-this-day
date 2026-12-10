@@ -1,0 +1,347 @@
+/* Courier Prime Bold (SIL Open Font License, fonts/OFL.txt), kept in the
+   site's own files: the bulletin's date and headline. */
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Palette: red, dark blue, gold and white.
+   Gold is used on dark blue (or as a rule/border), never as text on white. */
+:root {
+  --navy: #14274e;         /* dark blue: masthead, band, headings */
+  --navy-deep: #0c1a36;
+  --red: #b31b2b;          /* stamp red: accents, year, call to action */
+  --gold: #d4a72c;         /* rules, borders, text on dark blue */
+  --white: #ffffff;
+  --bg: #ffffff;
+  --paper: #ffffff;
+  --tint: #f3f5fa;         /* quiet blue-white panels */
+  --ink: #0f1a2e;
+  --muted: #47526a;
+  --rule: #d7dce8;
+  --head: var(--navy);
+  --head-ink: var(--white);
+  --accent: var(--red);
+  --accent-ink: var(--white);
+  --link: #1b3f86;
+  --chip: #f6ecd0;         /* pale gold, navy text */
+  --chip-ink: var(--navy);
+  --heading: var(--navy);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1a36; --paper: #14274e; --tint: #0f2044; --ink: #ffffff; --muted: #c5cde0;
+    --rule: #2d4475; --head: #0a1530; --link: #f0cd6a; --heading: #ffffff;
+    --accent: #ff7b7b; --accent-ink: #0c1a36; --chip: #2a3a62; --chip-ink: #f0cd6a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--serif); }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 52rem; margin: 0 auto; padding: 0 16px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 8px; }
+.mono { font-family: var(--mono); }
+
+/* Masthead */
+.masthead { background: var(--head); color: var(--head-ink); font-family: var(--sans); border-bottom: 4px solid var(--gold); }
+.masthead .brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font: 700 17px var(--serif); letter-spacing: .01em; }
+.masthead .brand img { border-radius: 50%; border: 2px solid var(--gold); display: block; }
+.masthead .brand:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.masthead .wrap { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.masthead .logos { display: flex; gap: 10px; align-items: center; }
+.masthead .logos img { display: block; }
+.masthead .dl { background: #fff; border-radius: 6px; padding: 3px 5px; line-height: 0; }
+.masthead .dl img { width: auto; height: 34px; }
+.masthead nav { margin-left: auto; display: flex; gap: 18px; }
+.masthead nav a { color: var(--head-ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.masthead nav a:hover, .masthead nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+header.intro { padding: 28px 0 8px; }
+.slug { font: 12px/1.4 var(--mono); letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; text-transform: uppercase; font-weight: 600; }
+h1 { font: 700 2.2rem/1.15 var(--serif); margin: 0 0 8px; color: var(--heading); }
+.lede { color: var(--muted); margin: 0; max-width: 40rem; }
+
+/* Home-page band: dark blue, white type, gold rules, a photograph */
+/* A radar capture: a still frame from a near-black blue scope, with range
+   rings, cross-hairs, a frozen sweep and a few contacts. Nothing moves. The
+   scope's lines never add up to more than 26% green behind any text, which
+   keeps the gold and grey type above 4.5:1 (gold is 4.71:1 at the worst). */
+.band { --rx: 55%; --ry: 58%; --scope: 120, 230, 170;
+  color: var(--white); border-bottom: 4px solid var(--red);
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    repeating-radial-gradient(circle at var(--rx) var(--ry), rgba(var(--scope), .10) 0 1px, transparent 1.5px 70px),
+    linear-gradient(rgba(var(--scope), .10), rgba(var(--scope), .10)) var(--rx) 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(var(--scope), .10), rgba(var(--scope), .10)) 0 var(--ry) / 100% 1px no-repeat,
+    radial-gradient(circle at var(--rx) var(--ry), #050c1a 0%, #040914 50%, #020509 100%); }
+/* the frozen sweep: a beam with its fading phosphor trail */
+.band::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 1400px; height: 1400px; left: calc(var(--rx) - 700px); top: calc(var(--ry) - 700px); border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 230deg, rgba(var(--scope), .02) 260deg, rgba(var(--scope), .09) 322deg, rgba(var(--scope), .14) 324deg, transparent 324.8deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0 40%, transparent 60%); mask-image: radial-gradient(circle, #000 0 40%, transparent 60%); }
+/* contacts: the ones the beam has just passed are brightest */
+.band::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 6px; height: 6px; border-radius: 50%;
+  left: calc(var(--rx) - 120px); top: calc(var(--ry) - 150px); background: rgba(var(--scope), .2);
+  box-shadow: 0 0 6px rgba(var(--scope), .12), 260px -60px 0 -1px rgba(var(--scope), .16), -420px 40px 0 -1px rgba(var(--scope), .12), 90px 120px 0 0 rgba(var(--scope), .14); }
+.monitor { margin: 16px 0 0; font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.monitor #countdown { color: var(--white); font-size: 14px; letter-spacing: .06em; }
+.monitor .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5a5a; box-shadow: 0 0 0 3px rgba(255,90,90,.25); }
+@media (prefers-reduced-motion: no-preference) {
+  .monitor .dot { animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+}
+.band .wrap { display: grid; grid-template-columns: 1fr minmax(0, 17rem); gap: 24px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+.band .slug { color: var(--gold); }
+.band h1 { color: var(--white); font-size: 2.6rem; }
+.band h1::after { content: ""; display: block; width: 64px; height: 4px; background: var(--gold); margin-top: 10px; }
+.band .lede { color: #dfe5f2; }
+.band figure { margin: 0; }
+.band figure img { display: block; width: 100%; height: auto; border: 3px solid var(--gold); filter: grayscale(1) contrast(1.05); }
+.band figcaption { font: 12px/1.4 var(--sans); color: #c5cde0; margin-top: 6px; }
+.band figcaption a { color: var(--gold); }
+.band a:focus-visible { outline-color: var(--gold); }
+@media (max-width: 640px) {
+  .band .wrap { grid-template-columns: 1fr; }
+  .band h1 { font-size: 2rem; }
+}
+
+/* Day controls */
+.daybar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 14px; font-family: var(--sans); }
+.daybar button, .daybar select { font: 600 15px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; min-height: 44px; }
+.daybar button { cursor: pointer; }
+.daybar button:hover { border-color: var(--muted); }
+.daybar .today-btn[hidden] { display: none; }
+.daybar .spacer { flex: 1; }
+.daybar .pick { display: flex; gap: 6px; align-items: center; }
+
+/* The day card: a wire-service sheet */
+/* The bulletin is a typed sheet of paper in both light and dark mode, so it
+   carries its own colors. Every text pair here meets WCAG AA on the paper. */
+.sheet {
+  --paper: #ffffff; --tint: #f3f3f0; --ink: #1d1a14; --muted: #4e4637; --rule: #d6d4ce;
+  --heading: #14274e; --link: #1b3f86; --accent: #b31b2b; --accent-ink: #fff;
+  --chip: #f1e4bd; --chip-ink: #14274e;
+  --type: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
+  color: var(--ink);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* the dent a paper clip left in the top edge */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='76' viewBox='0 0 22 76'%3E%3Cpath d='M9 28V60a3 3 0 0 0 6 0V12a6 6 0 0 0-12 0V66a8 8 0 0 0 16 0V30' fill='none' stroke='%235a5040' stroke-opacity='.16' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M9 28V60a3 3 0 0 0 6 0V12a6 6 0 0 0-12 0V66a8 8 0 0 0 16 0V30' fill='none' stroke='%23ffffff' stroke-opacity='.9' stroke-width='.8' stroke-linecap='round' transform='translate%28.6 .6%29'/%3E%3C/svg%3E") left 56px top -40px / 22px 76px no-repeat,
+    linear-gradient(180deg, transparent 33%, rgba(90, 90, 90, .05) 33.2%, transparent 33.6%),
+    var(--paper);
+  border: 1px solid #dddbd5; border-radius: 3px; padding: 0 28px 26px; position: relative; isolation: isolate;
+  /* the sheet lifts off the page: a hard shadow down the right edge and a soft one below */
+  /* a defined edge all round, a light shadow along the top, a drop shadow
+     below, and the hard shadow down the right-hand edge */
+  box-shadow:
+    0 0 0 1px rgba(90, 85, 75, .22),
+    0 -3px 8px -2px rgba(12, 26, 54, .14),
+    0 4px 6px rgba(12, 26, 54, .16),
+    0 22px 30px -10px rgba(12, 26, 54, .38),
+    12px 14px 0 -4px rgba(12, 26, 54, .10),
+    18px 22px 30px rgba(12, 26, 54, .22);
+  margin-right: 14px;
+}
+/* a second sheet underneath, slightly askew */
+/* the edges of two more sheets showing down the right-hand side */
+.sheet::before, .sheet::after { content: ""; position: absolute; top: 5px; bottom: -5px; z-index: -1; border-radius: 0 3px 3px 0; }
+.sheet::before { right: -7px; left: 7px; background: #f6f6f3; border: 1px solid #cfccc4; box-shadow: 3px 4px 8px rgba(12, 26, 54, .18); }
+.sheet::after { top: 10px; bottom: -10px; right: -13px; left: 13px; z-index: -2; background: #ededea; border: 1px solid #c4c1b8; box-shadow: 4px 8px 14px rgba(12, 26, 54, .22); }
+.sheet h2, .sheet p { font-family: var(--type); }
+.sheet h2 { font-weight: 700; letter-spacing: -.01em; }
+.sheet p { font-size: 16px; line-height: 1.65; text-shadow: 0 0 .5px rgba(29, 26, 20, .35); }
+.sheet .bigdate { font-family: var(--type); }
+/* The file line typed at the head of the sheet, and a rubber stamp over it */
+.sheet p.fileline { margin: 0 -28px 18px; padding: 12px 28px 8px; border-bottom: 1px dashed var(--rule); font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sheet p.cstamp { position: absolute; top: 34px; right: 24px; z-index: 1; margin: 0; pointer-events: none; text-shadow: none;
+  font: 800 19px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #a3121f;
+  padding: 7px 12px 6px 16px; border: 3px solid currentColor; border-radius: 6px; outline: 1.5px solid currentColor; outline-offset: 3px;
+  transform: rotate(-7deg); opacity: .86; mix-blend-mode: multiply;
+  /* uneven ink: a noise mask lets the paper show through in places */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"); }
+.sheet .dateline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; border-bottom: 2px solid var(--heading); padding-bottom: 10px; margin-bottom: 16px; }
+.sheet .bigdate { font: 700 1.9rem/1 var(--serif); margin: 0; color: var(--heading); }
+.sheet .year { font: 600 1.05rem var(--mono); color: var(--accent); }
+.stamp { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; border: 2px solid var(--accent); color: var(--accent); padding: 4px 7px; border-radius: 3px; transform: rotate(-2deg); }
+.tag { display: inline-block; font: 600 12px/1 var(--sans); background: var(--chip); color: var(--chip-ink); border: 1px solid var(--gold); padding: 4px 8px; border-radius: 99px; }
+.sheet h2 { font: 700 1.55rem/1.25 var(--serif); margin: 4px 0 12px; color: var(--heading); }
+.sheet h3 { font: 700 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--heading); margin: 22px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--gold); display: inline-block; }
+.sheet h3::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.sheet p { margin: 0 0 10px; }
+/* Teletype paper: a perforated tractor-feed edge */
+.evidence { margin: 12px 0 0; padding: 10px 14px 10px 30px; background:
+    radial-gradient(circle at 10px 12px, var(--paper) 0 3.5px, transparent 4px) 0 0 / 20px 24px repeat-y,
+    var(--tint);
+  border-left: 1px dashed var(--rule); border-radius: 0 4px 4px 0; }
+.evidence .intercept { margin: 0 0 6px; font: 700 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.evidence .src { font: 13px/1.5 var(--sans); color: var(--muted); margin: 0 0 8px; }
+.evidence blockquote { margin: 0; font: 14px/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.evidence .ocrnote { font: 12px var(--sans); color: var(--muted); margin: 8px 0 0; }
+.cta { display: inline-block; margin-top: 12px; font: 600 15px var(--sans); background: var(--red); color: var(--white); text-decoration: none; padding: 11px 16px; border-radius: 6px; border-bottom: 3px solid var(--navy-deep); }
+.cta:hover { text-decoration: underline; }
+.draft { margin-top: 18px; font: 13px/1.5 var(--sans); color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 10px; }
+.empty { color: var(--muted); }
+
+/* Lists */
+section.more { margin: 30px 0; }
+section.more h2 { font: 700 1.25rem var(--serif); margin: 0 0 10px; color: var(--heading); border-left: 5px solid var(--red); padding-left: 10px; }
+.alts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.alts li { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; }
+.alts .y { font: 600 14px var(--mono); color: var(--accent); margin-right: 8px; }
+.alts p { margin: 6px 0 0; font-size: 15px; }
+.alts details { margin-top: 6px; font-size: 15px; }
+.alts summary { cursor: pointer; font: 600 14px var(--sans); color: var(--link); }
+.issues { font: 14px/1.5 var(--sans); }
+.issues details { border-top: 1px solid var(--rule); padding: 6px 0; }
+.issues summary { cursor: pointer; font-weight: 600; }
+.issues ul { margin: 6px 0 4px; padding-left: 20px; }
+.issues .reg { color: var(--muted); }
+
+/* Calendar */
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 16px; margin: 20px 0 30px; }
+.month { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+.month { border-top: 5px solid var(--navy); }
+.month h2 { font: 700 1.1rem var(--serif); margin: 0 0 6px; color: var(--heading); border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
+.month ol { list-style: none; margin: 0; padding: 0; font: 14px/1.45 var(--sans); }
+.month li { padding: 3px 0; border-top: 1px solid var(--rule); }
+.month li:first-child { border-top: 0; }
+.month a { text-decoration: none; display: block; color: var(--ink); }
+.month a:hover .h { text-decoration: underline; }
+.month .d { font: 600 12px var(--mono); color: var(--muted); display: inline-block; width: 2.2em; }
+.month .spy { color: var(--accent); font-weight: 700; }
+.filters { font: 15px var(--sans); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+/* About */
+.prose { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 24px; margin: 20px 0 30px; }
+.prose h2 { font: 700 1.3rem var(--serif); margin: 22px 0 8px; color: var(--heading); border-left: 5px solid var(--red); padding-left: 10px; }
+.prose h2:first-child { margin-top: 4px; }
+.prose table { border-collapse: collapse; font: 14px var(--sans); width: 100%; }
+.prose th, .prose td { text-align: left; border-bottom: 1px solid var(--rule); padding: 6px 8px; vertical-align: top; }
+
+footer.site { background: var(--navy); color: #dfe5f2; border-top: 4px solid var(--gold); padding: 20px 0 30px; font: 14px/1.6 var(--sans); margin-top: 30px; }
+footer.site a { color: var(--gold); }
+footer.site a:focus-visible { outline-color: var(--gold); }
+.figure { margin: 18px 0; }
+.figure img { display: block; max-width: 100%; height: auto; border: 3px solid var(--gold); }
+.figure figcaption { font: 13px/1.5 var(--sans); color: var(--muted); margin-top: 6px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 18px; }
+footer.site p { margin: 0 0 6px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  .sheet { padding: 0 16px 16px; }
+  .sheet p.fileline { margin: 0 -16px 14px; padding: 10px 16px 8px; }
+  .sheet { margin-right: 10px; }
+  .sheet p.cstamp { position: static; display: inline-block; margin: 0 0 12px 4px; font-size: 15px; }
+  .sheet .bigdate { font-size: 1.5rem; }
+  .masthead nav { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: in .25s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+.sheet p.draft { font: 13px/1.5 var(--sans); text-shadow: none; }
+.sheet p.draft a { display: inline-block; min-height: 24px; padding: 3px 0; line-height: 18px; }
+.sheet .evidence p { text-shadow: none; }
+
+/* A manila folder opened flat: the back panel, with its index tab, holds
+   each page's contents; it folds along the scored crease at the bottom into
+   the front cover, which lies open below. It keeps its own colors in both
+   modes; every text pair on it meets WCAG AA. */
+.folder {
+  --paper: #f8f3e3; --tint: #efe7d0; --ink: #2a2115; --muted: #4f3f22; --rule: #d6c39a;
+  --heading: #14274e; --link: #1b3f86; --accent: #8a1420; --chip: #f1e4bd; --chip-ink: #14274e;
+  color: var(--ink); position: relative; margin-top: 52px; margin-bottom: 84px;
+  padding: 10px 26px 26px 40px; border-radius: 4px 8px 0 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, .28), transparent 60%),
+    #f1e6cc;
+  box-shadow: inset 0 0 0 1px rgba(110, 80, 30, .25), -6px 0 24px -8px rgba(12, 26, 54, .22), 6px 0 24px -8px rgba(12, 26, 54, .22);
+}
+/* the folder's index tab */
+.folder::before {
+  content: attr(data-label); position: absolute; left: 0; top: -34px; height: 34px; max-width: 80%;
+  padding: 9px 22px 0 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 700 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #3b2d14;
+  background: #f1e6cc; border-radius: 8px 14px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 1px 0 0 rgba(110, 80, 30, .22), inset -1px 0 0 rgba(110, 80, 30, .22),
+    /* a soft drop shadow up and out from the tab; none at its foot, where it joins the folder */
+    -2px -3px 6px -2px rgba(60, 45, 20, .16), 3px -2px 6px -2px rgba(60, 45, 20, .16);
+}
+/* the front cover, opened flat below the crease, with the folder's
+   score lines and a little shade where it bends */
+.folder::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 72px; z-index: -1; pointer-events: none;
+  border-radius: 0 0 8px 8px;
+  background:
+    repeating-linear-gradient(180deg, rgba(110, 80, 30, .30) 0 1px, rgba(255, 255, 255, .45) 1px 2px, transparent 2px 7px) 0 3px / 100% 21px no-repeat,
+    linear-gradient(180deg, rgba(60, 45, 20, .18), rgba(60, 45, 20, 0) 26px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    #ead9b2;
+  box-shadow: inset 0 0 0 1px rgba(110, 80, 30, .25), 0 16px 30px -6px rgba(12, 26, 54, .26);
+}
+.folder .daybar { margin-top: 14px; }
+.folder .daybar button, .folder .daybar select { color: var(--ink); background: var(--paper); border-color: #d6c39a; }
+.folder section.more h2, .folder .prose h2 { color: var(--heading); }
+.folder header.intro { padding-top: 16px; }
+@media (max-width: 560px) {
+  .folder { padding: 8px 14px 18px 22px; margin-top: 46px; margin-bottom: 64px; }
+  .folder::after { height: 56px; }
+}
+
+.sheet h2, .sheet .bigdate { font-family: "Courier Prime", "Courier New", Courier, monospace; font-weight: 700; letter-spacing: -.01em; }
+.sheet .bigdate { font-size: 2rem; }
+.folder .sheet { margin-bottom: 26px; }
+
+/* The day controls are solid pastel divider tabs standing up from the
+   folder's edge, typed on directly, with no outline. */
+.folder .daybar { gap: 6px; align-items: flex-end; margin: 18px -26px 18px -40px; padding: 0 26px 0 40px; position: relative; }
+/* the folder's beige comes up over the foot of the tabs, so they sit
+   tucked behind it, with a soft shadow cast up from its edge */
+.folder .daybar::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: -2px; height: 11px; z-index: 1; pointer-events: none;
+  background: #f1e6cc; border-top: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 -1px 4px rgba(60, 45, 20, .13); }
+.folder .daybar button, .folder .daybar select {
+  --tab: #c3cbd3;
+  min-height: 52px; margin-bottom: 0; padding: 6px 14px 5px;
+  font: 700 15px "Courier Prime", "Courier New", Courier, monospace; letter-spacing: .02em; color: #1d1a14;
+  background: var(--tab);
+  border: 0; border-radius: 11px 11px 0 0; padding: 10px 18px 19px;
+  box-shadow: none;
+}
+.folder .daybar #next { --tab: #cbc6d4; }
+.folder .daybar #today { --tab: #e6cdc4; }
+.folder .daybar select { --tab: #e6d9ab; }
+.folder .daybar #day { --tab: #c7dbd2; }
+.folder .daybar button:hover, .folder .daybar select:hover { background: #ffffff; }
+.folder .daybar .pick { gap: 6px; }
+@media (max-width: 560px) {
+  .folder .daybar { margin: 14px -14px 14px -22px; padding: 0 14px 0 22px; }
+  .folder .daybar button, .folder .daybar select { padding: 8px 11px 17px; font-size: 14px; }
+}
+
+/* Pause/Resume for the countdown (WCAG 2.2.2) */
+.monitor-toggle { font: 700 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); background: transparent; border: 1px solid var(--gold); border-radius: 4px; padding: 6px 9px; min-height: 26px; cursor: pointer; }
+.monitor-toggle:hover { background: rgba(212, 167, 44, .15); }
+.monitor-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.monitor.paused .dot { animation: none; opacity: .5; }
+
+/* The checker's dated statement sits at the end of the footer: give it the
+   footer's column and gutter. */
+footer.site .explorer-checks-note { max-width: 52rem; margin: 1em auto 0 !important; padding: 0 16px; color: #dfe5f2; }
+
+/* the paper clip, taken off the bulletin and left lying on the folder
+   beside it. Decorative only. */
+.sheet .clip { position: absolute; z-index: 3; left: -44px; top: 46px; width: 96px; height: 40px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40' viewBox='0 0 96 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236a7079'/%3E%3Cstop offset='.45' stop-color='%23c3c8cf'/%3E%3Cstop offset='1' stop-color='%23737981'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg transform='translate%2888 9%29 rotate%2898%29'%3E%3Cpath d='M9 28V60a3 3 0 0 0 6 0V12a6 6 0 0 0-12 0V66a8 8 0 0 0 16 0V30' fill='none' stroke='%232a1e0a' stroke-opacity='.35' stroke-width='2.6' filter='url%28%23s%29' transform='translate%281.6 -2%29'/%3E%3Cpath d='M9 28V60a3 3 0 0 0 6 0V12a6 6 0 0 0-12 0V66a8 8 0 0 0 16 0V30' fill='none' stroke='url%28%23g%29' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M9 28V60a3 3 0 0 0 6 0V12a6 6 0 0 0-12 0V66a8 8 0 0 0 16 0V30' fill='none' stroke='%23f1f3f6' stroke-opacity='.6' stroke-width='.7' stroke-linecap='round' transform='translate%28-.5 -.4%29'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(62deg); transform-origin: 0 0; }
+@media (max-width: 560px) {
+  .sheet .clip { left: -12px; top: 52px; width: 72px; height: 30px; }
+}
+/* the collection the day's Daily Reports come from, under the heading */
+#issuesH .from { display: block; margin-top: 4px; font: 400 1rem/1.45 var(--sans); }
